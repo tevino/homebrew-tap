@@ -1,9 +1,9 @@
 class NightShift < Formula
   desc "Run non-urgent tasks when your GPU is free. Designed for pi users who hosts local models on Mac."
   homepage "https://github.com/tevino/night-shift"
-  url "https://github.com/tevino/night-shift/releases/download/v0.54.6-alpha/ns-v0.54.6-alpha-arm64.tar.gz"
-  sha256 "c262c8bd0241fd11d055f949222b8fce395a10ab316a061bc7a7717324bcf87a"
-  version "0.54.6-alpha"
+  url "https://github.com/tevino/night-shift/releases/download/v0.54.8-alpha/ns-v0.54.8-alpha-arm64.tar.gz"
+  sha256 "d0c598eb9fd888b461d7e7785b942c1c386c0da3c8e0244b7a41b6e666bfeec7"
+  version "0.54.8-alpha"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
@@ -49,19 +49,12 @@ class NightShift < Formula
     end
   end
 
-  def caveats
-    <<~CAVEATS
-      The Night Shift server runs as a launchd agent managed by brew services.
-      Start it now and at login:
-        brew services start night-shift
-
-      After upgrading (brew upgrade night-shift), restart the server so it
-      runs the new binary:
-        brew services restart night-shift
-
-      State: ns server status · service info: brew services info night-shift
-    CAVEATS
-  end
+  # Brew auto-appends the start/foreground-run hints for formulas with a
+  # service DSL, so the formula only adds the upgrade-restart reminder.
+  # No caveats: brew auto-appends the service hints for formulas with a
+  # service DSL — fresh install: "To start ... now and restart at login";
+  # upgrade: "To restart ... after an upgrade" — plus the foreground-run
+  # alternative (same as haproxy and other core service formulas).
 
   test do
     assert_match version.to_s, shell_output("#{bin}/ns help")
