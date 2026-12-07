@@ -1,9 +1,9 @@
 class NightShift < Formula
   desc "Run non-urgent tasks when your GPU is free. Designed for pi users who hosts local models on Mac."
   homepage "https://github.com/tevino/night-shift"
-  url "https://github.com/tevino/night-shift/releases/download/v0.54.8-alpha/ns-v0.54.8-alpha-arm64.tar.gz"
-  sha256 "d0c598eb9fd888b461d7e7785b942c1c386c0da3c8e0244b7a41b6e666bfeec7"
-  version "0.54.8-alpha"
+  url "https://github.com/tevino/night-shift/releases/download/v0.62.4-alpha/ns-v0.62.4-alpha-arm64.tar.gz"
+  sha256 "0b432adb1cd599f773cc6de8aa106d03bcd96105f96609680420627de28a81e5"
+  version "0.62.4-alpha"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
